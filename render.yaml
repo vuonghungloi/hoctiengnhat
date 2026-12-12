@@ -17,9 +17,10 @@ services:
         generateValue: true
       - key: JWT_SECRET_KEY
         generateValue: true
-      # Dien SAU KHI tao DB Supabase (xem DEPLOY.md):
-      # - key: DATABASE_URL
-      #   sync: false
-      # Dien SAU KHI co domain Cloudflare Pages:
-      # - key: CORS_ORIGINS
-      #   sync: false
+      # Render hoi gia tri khi tao Blueprint (khong ghi vao Git):
+      # DATABASE_URL = connection string Supabase Session pooler
+      - key: DATABASE_URL
+        sync: false
+      # CORS_ORIGINS dien domain Cloudflare Pages sau, tam de trong:
+      - key: CORS_ORIGINS
+        sync: false
