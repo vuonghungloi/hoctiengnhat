@@ -130,7 +130,7 @@ export default function App() {
           <footer className="border-t border-red-100 dark:border-red-900 bg-white dark:bg-gray-900">
             <div className="max-w-6xl mx-auto px-4 py-4 text-sm text-gray-500 dark:text-gray-400 flex flex-wrap gap-2 justify-between">
               <span>Japanese N5 Learning — Học tiếng Nhật cơ bản (MVP)</span>
-              <span>Phát âm dùng Web Speech API · Dữ liệu từ API Flask</span>
+              <span>Bản quyền thuộc về Vương Hưng Lợi</span>
             </div>
           </footer>
         </div>
