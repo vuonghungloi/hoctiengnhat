@@ -1,0 +1,25 @@
+# Render Blueprint — backend Flask (Japanese N5 Learning)
+# Cach dung: day code len GitHub, vao Render > New > Blueprint, chon repo nay.
+# Render se doc file nay va tao web service. DB Postgres lay tu Supabase
+# (tao truoc o supabase.com), KHONG dung Render Postgres free vi het han.
+services:
+  - type: web
+    name: japanese-n5-api
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # flask db upgrade: tao/cap nhat 19 bang theo migrations/
+    # python seed.py: nap du lieu mau, idempotent (chay lai se bo qua phan da co)
+    startCommand: flask db upgrade && python seed.py && gunicorn --bind 0.0.0.0:$PORT wsgi:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      # Dien SAU KHI tao DB Supabase (xem DEPLOY.md):
+      # - key: DATABASE_URL
+      #   sync: false
+      # Dien SAU KHI co domain Cloudflare Pages:
+      # - key: CORS_ORIGINS
+      #   sync: false

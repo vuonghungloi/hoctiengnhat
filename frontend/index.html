@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Japanese N5 Learning — Học tiếng Nhật trình độ N5: bảng chữ cái, từ vựng, bài học." />
+    <title>Japanese N5 Learning — Học tiếng Nhật cơ bản</title>
+    <script>
+      // Ap dung giao dien sang/toi TRUOC khi ve trang de khong bi nhay
+      // trang (flash) khi tai lai: uu tien lua chon da luu, chua co thi
+      // theo cai dat he dieu hanh (prefers-color-scheme).
+      try {
+        var savedTheme = localStorage.getItem('theme')
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = 'dark'
+          document.documentElement.style.backgroundColor = '#111827'
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Dark mode theo class .dark tren <html> (nut bat/tat o Navbar),
+   khong theo prefers-color-scheme cua Tailwind mac dinh. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Noto Sans JP", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #fff7f5;
+  color: #1f2937;
+}
+
+/* Nen + chu mac dinh o che do toi; cac the/card dung them lop dark:
+   rieng trong tung component. */
+.dark body {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+/* O nhap lieu khong co lop bg rieng (vd o tim kiem chi co border):
+   dam bao nen toi + chu sang + placeholder doc duoc. */
+.dark input:not([type='checkbox']):not([type='radio']),
+.dark select,
+.dark textarea {
+  background-color: #1f2937;
+  color: #f3f4f6;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Bang o trang quan tri: duong ke doc duoc tren nen toi. */
+.dark th,
+.dark td {
+  border-color: #374151;
+}
+
+/* Hieu ung lat flashcard */
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+.flashcard-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+}
